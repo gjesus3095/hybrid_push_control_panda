@@ -65,7 +65,7 @@ The script creates the virtual environment if absent, checks the model, and laun
 
 Override displacement targets via environment variables:
 ```bash
-DELTA_X_TARGET=0.30 DELTA_Y_TARGET=-0.10 ./run.sh
+DELTA_X_TARGET=0.20 DELTA_Y_TARGET=-0.05 ./run.sh
 ```
 
 | Variable | Default | Description |
