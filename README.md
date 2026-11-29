@@ -11,7 +11,13 @@ A proportional **Admittance Controller** is implemented to regulate contact forc
 Inner Control Loop: Position Control via Differential IK (QP)
 Outer Control Loop: Force Regulation via Admittance Control
 
-### Watch the demo videos in the following folder 🎬🎥▶️: [test_videos](./test_videos) 
+### Demos
+
+**X-axis displacement**
+![X displacement](./test_videos/x_displacement.gif)
+
+**Y-axis displacement**
+![Y displacement](./test_videos/y_displacement.gif)
 
 ## 📂 Repository Structure
 
@@ -29,7 +35,7 @@ controller_push_IKQP
 │   └── robot_interface.py    # Standardized interface for robot actuation
 ├── test_videos/              # Demo recordings of displacements
 ├── main.py               # Main entry point / Example execution script
-└── requirements.txt          # Python dependencies
+└── pyproject.toml            # Python dependencies (uv)
 
 ```
 
@@ -38,16 +44,14 @@ controller_push_IKQP
 ### Prerequisites
 
 * Python 3.11+
-* [MuJoCo](https://mujoco.org/) Mujoco py (pip install mujoco)
-* `scipy`, `numpy`, `osqp`
+* [uv](https://docs.astral.sh/uv/)
 
 ### Installation
 
 1. Clone the repository.
 2. Install dependencies:
 ```bash
-pip install -r requirements.txt
-
+uv sync
 ```
 
 ### Usage
