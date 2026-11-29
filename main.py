@@ -8,6 +8,7 @@ Description:
     contact detection, and hybrid force/position control.
 License: MIT License
 """
+import os
 import time
 import numpy as np
 from pathlib import Path
@@ -45,8 +46,8 @@ DT_CTRL = 0.01  # Control timestep (100Hz)
 FRAME_CONTROL = "hand" # Control frame (end-effector) for IK and force control
 
 # Force Regulation Targets
-DELTA_X_TARGET  = 0.20    # <================= Desired displacement along X during force reg
-DELTA_Y_TARGET  = -0.05   # <================= Desired displacement along Y during force reg
+DELTA_X_TARGET  = float(os.environ.get("DELTA_X_TARGET", "0.20"))   # <================= Desired displacement along X during force reg
+DELTA_Y_TARGET  = float(os.environ.get("DELTA_Y_TARGET", "-0.05"))  # <================= Desired displacement along Y during force reg
 DELTA_TOL       = 3e-3    # <================= Tolerance for reaching target (Control error + contact disturbances)
 Z_FORCE         = 20.0    # <================= Target force along Z during push phase (as logged originally)
 

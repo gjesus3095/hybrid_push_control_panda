@@ -56,11 +56,22 @@ uv sync
 
 ### Usage
 
-1. Run to the main example script [main.py](main.py) to start the simulation and control loop. 
-2. Adjust the XML path in [main.py](main.py)  if the repository is nested inside another project.  
-3. Run the script 
+Run from the repo root:
+```bash
+./run.sh
+```
 
-This script initializes the environment, connects the `MujocoInterface`, and executes the Finite State Machine (FSM) to push the box.
+The script creates the virtual environment if absent, checks the model, and launches the simulation.
+
+Override displacement targets via environment variables:
+```bash
+DELTA_X_TARGET=0.30 DELTA_Y_TARGET=-0.10 ./run.sh
+```
+
+| Variable | Default | Description |
+|---|---|---|
+| `DELTA_X_TARGET` | `0.20` | Desired X displacement (meters) |
+| `DELTA_Y_TARGET` | `-0.05` | Desired Y displacement (meters) |
 
 ---
 
