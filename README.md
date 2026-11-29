@@ -11,7 +11,13 @@ A proportional **Admittance Controller** is implemented to regulate contact forc
 Inner Control Loop: Position Control via Differential IK (QP)
 Outer Control Loop: Force Regulation via Admittance Control
 
-### Watch the demo videos in the following folder 🎬🎥▶️: [test_videos](./test_videos) 
+### Demos
+
+**X-axis displacement**
+![X displacement](./test_videos/x_displacement.gif)
+
+**Y-axis displacement**
+![Y displacement](./test_videos/y_displacement.gif)
 
 ## 📂 Repository Structure
 
@@ -29,7 +35,7 @@ controller_push_IKQP
 │   └── robot_interface.py    # Standardized interface for robot actuation
 ├── test_videos/              # Demo recordings of displacements
 ├── main.py               # Main entry point / Example execution script
-└── requirements.txt          # Python dependencies
+└── pyproject.toml            # Python dependencies (uv)
 
 ```
 
@@ -38,25 +44,34 @@ controller_push_IKQP
 ### Prerequisites
 
 * Python 3.11+
-* [MuJoCo](https://mujoco.org/) Mujoco py (pip install mujoco)
-* `scipy`, `numpy`, `osqp`
+* [uv](https://docs.astral.sh/uv/)
 
 ### Installation
 
 1. Clone the repository.
 2. Install dependencies:
 ```bash
-pip install -r requirements.txt
-
+uv sync
 ```
 
 ### Usage
 
-1. Run to the main example script [main.py](main.py) to start the simulation and control loop. 
-2. Adjust the XML path in [main.py](main.py)  if the repository is nested inside another project.  
-3. Run the script 
+Run from the repo root:
+```bash
+./run.sh
+```
 
-This script initializes the environment, connects the `MujocoInterface`, and executes the Finite State Machine (FSM) to push the box.
+The script creates the virtual environment if absent, checks the model, and launches the simulation.
+
+Override displacement targets via environment variables:
+```bash
+DELTA_X_TARGET=0.20 DELTA_Y_TARGET=-0.05 ./run.sh
+```
+
+| Variable | Default | Description |
+|---|---|---|
+| `DELTA_X_TARGET` | `0.20` | Desired X displacement (meters) |
+| `DELTA_Y_TARGET` | `-0.05` | Desired Y displacement (meters) |
 
 ---
 

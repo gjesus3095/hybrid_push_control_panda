@@ -1,0 +1,12 @@
+[project]
+name = "hybrid-push-control-panda"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy~=1.23.5",
+    "pandas~=2.0.3",
+    "scipy~=1.9.3",
+    "matplotlib~=3.10.0",
+    "osqp~=0.6.7",
+    "mujoco~=3.2.7",
+]

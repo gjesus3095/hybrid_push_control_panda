@@ -195,7 +195,8 @@ class MujocoWorker(Process):
         # Initialize Renderer (Optional: handle context within the loop or here)
         self._renderer = mujoco.Renderer(self.model, 480, 640)
 
-        with mujoco.viewer.launch_passive(self.model, self.data) as viewer:
+        with mujoco.viewer.launch_passive(self.model, self.data,
+                                          show_left_ui=False, show_right_ui=False) as viewer:
             # Synchronize real-time clock with simulation clock
             start_time = time.time()
 
